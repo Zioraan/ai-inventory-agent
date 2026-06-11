@@ -1,0 +1,36 @@
+id,name,downtown_quantity,riverside_quantity,unit
+1,Arabica Espresso Beans,14,10,bags
+2,House Blend Coffee Beans,10,8,bags
+3,Decaf Coffee Beans,5,3,bags
+4,Cold Brew Coffee Grounds,7,5,bags
+5,Oat Milk,28,20,cartons
+6,Whole Milk,20,16,gallons
+7,Almond Milk,14,10,cartons
+8,Soy Milk,11,7,cartons
+9,Heavy Cream,6,4,cartons
+10,Vanilla Syrup,12,10,bottles
+11,Caramel Syrup,10,9,bottles
+12,Hazelnut Syrup,8,6,bottles
+13,Mocha Sauce,5,4,bottles
+14,Chai Concentrate,9,7,cartons
+15,Matcha Powder,4,2,tins
+16,Hot Chocolate Mix,6,5,bags
+17,Black Tea Sachets,140,110,sachets
+18,Green Tea Sachets,100,80,sachets
+19,Paper Hot Cups 12oz,340,260,cups
+20,Paper Hot Cups 16oz,280,220,cups
+21,Cold Cups 16oz,230,190,cups
+22,Cup Lids Hot,520,380,lids
+23,Cup Lids Cold,370,280,lids
+24,Cup Sleeves,410,290,sleeves
+25,Napkins,1800,1400,sheets
+26,Wooden Stirrers,1000,800,sticks
+27,Sugar Packets,1400,1000,packets
+28,Stevia Packets,520,380,packets
+29,Honey Packets,260,190,packets
+30,Chocolate Muffins,16,12,units
+31,Blueberry Muffins,14,10,units
+32,Croissants,12,8,units
+33,Bagels Plain,10,8,units
+34,Bagels Everything,8,6,units
+35,Cream Cheese Portions,22,18,units

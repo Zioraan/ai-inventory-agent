@@ -1,0 +1,10 @@
+fastapi
+pydantic
+pydantic-settings
+uvicorn
+groq
+httpx
+pytest
+python-dotenv
+typer
+rich
