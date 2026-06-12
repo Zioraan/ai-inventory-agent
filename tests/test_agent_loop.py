@@ -105,8 +105,9 @@ def test_agent_loop_runs_tool_then_returns_final_response(tmp_path):
         http_client=FakeHttpClient(),
     )
 
-    response = agent.run_turn("What do we have in stock?")
-    assert response == "Here is the current inventory."
+    result = agent.run_turn("What do we have in stock?")
+    assert result.message == "Here is the current inventory."
+    assert len(result.tables) == 0
     assert chat_client.chat_with_tools.call_count == 2
     assert any(message["role"] == "tool" for message in agent.messages)
 
@@ -143,5 +144,5 @@ def test_agent_loop_handles_invalid_tool_arguments(tmp_path):
         http_client=FakeHttpClient(),
     )
 
-    response = agent.run_turn("Update stock")
-    assert "could not apply" in response.lower()
+    result = agent.run_turn("Update stock")
+    assert "could not apply" in result.message.lower()

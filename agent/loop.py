@@ -1,9 +1,12 @@
 import json
+from dataclasses import dataclass, field
 from typing import Any
 
 import httpx
+from rich.table import Table
 
 from agent.client import GroqChatClient
+from agent.display import build_table_from_tool_result
 from agent.logger import ConversationLogger
 from agent.tools import TOOL_DEFINITIONS, ToolExecutionError, execute_tool
 
@@ -12,7 +15,15 @@ SYSTEM_PROMPT = """You are an inventory assistant for a coffee business with two
 Use the provided tools for all inventory operations. When a stock-changing request does not specify which store is affected, ask a follow-up question before calling update_stock or add_product.
 
 Answer in direct natural language after tool use. Do not dump raw JSON unless the user explicitly asks for it.
+
+When you call list_inventory or get_low_stock_alerts, give a brief summary only. Do not print markdown tables, ASCII tables, or pipe-separated lists — the terminal renders formatted tables automatically.
 """
+
+
+@dataclass
+class TurnResult:
+    message: str
+    tables: list[Table] = field(default_factory=list)
 
 
 class AgentLoop:
@@ -31,9 +42,10 @@ class AgentLoop:
             {"role": "system", "content": SYSTEM_PROMPT}
         ]
 
-    def run_turn(self, user_input: str) -> str:
+    def run_turn(self, user_input: str) -> TurnResult:
         self.logger.log(actor="user", message=user_input)
         self.messages.append({"role": "user", "content": user_input})
+        tables: list[Table] = []
 
         while True:
             try:
@@ -44,7 +56,7 @@ class AgentLoop:
             except Exception as exc:
                 error_message = f"I could not reach the language model: {exc}"
                 self.logger.log(actor="agent", message=error_message)
-                return error_message
+                return TurnResult(message=error_message)
 
             choice = completion.choices[0]
             assistant_message = choice.message
@@ -55,7 +67,7 @@ class AgentLoop:
             if not tool_calls:
                 final_response = assistant_message.content or ""
                 self.logger.log(actor="agent", message=final_response)
-                return final_response
+                return TurnResult(message=final_response, tables=tables)
 
             for tool_call in tool_calls:
                 tool_name = tool_call.function.name
@@ -78,6 +90,10 @@ class AgentLoop:
                         {"error": str(exc)},
                         separators=(",", ":"),
                     )
+
+                table = build_table_from_tool_result(tool_name, tool_result)
+                if table is not None:
+                    tables.append(table)
 
                 self.logger.log(
                     actor="tool",

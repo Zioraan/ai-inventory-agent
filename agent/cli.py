@@ -48,5 +48,8 @@ def chat() -> None:
             console.print("[dim]Goodbye.[/dim]")
             break
 
-        response = agent.run_turn(user_input)
-        console.print(f"[bold magenta]Agent[/bold magenta]: {response}")
+        result = agent.run_turn(user_input)
+        for table in result.tables:
+            console.print(table)
+        if result.message:
+            console.print(f"[bold magenta]Agent[/bold magenta]: {result.message}")

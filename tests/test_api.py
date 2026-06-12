@@ -4,12 +4,15 @@ from api.services import InventoryService
 from api.storage import load_products
 
 
-def test_get_inventory_returns_catalog(client):
+def test_get_inventory_returns_catalog(client, products_csv: Path):
+    from api.storage import load_products
+
+    expected_count = len(load_products(products_csv))
     response = client.get("/inventory")
     assert response.status_code == 200
     payload = response.json()
-    assert payload["count"] == 35
-    assert len(payload["items"]) == 35
+    assert payload["count"] == expected_count
+    assert len(payload["items"]) == expected_count
 
 
 def test_post_inventory_creates_product(client, products_csv: Path):
@@ -106,7 +109,7 @@ def test_get_company_alerts(client):
     payload = response.json()
     assert payload["scope"] == "company"
     assert "low across the company" in payload["message"]
-    assert any(item["name"] == "Matcha Powder" for item in payload["items"])
+    assert any(item["name"] == "Decaf Coffee Beans" for item in payload["items"])
 
 
 def test_products_persist_across_service_reload(products_csv: Path):

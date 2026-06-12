@@ -8,3 +8,7 @@ __pycache__/
 *.pyo
 *.pyd
 *.log
+.coverage
+htmlcov/
+.DS_Store
+Thumbs.db

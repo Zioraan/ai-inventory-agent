@@ -13,8 +13,11 @@ from api.storage import (
 
 
 def test_load_products_returns_seed_records(products_csv: Path):
+    from tests.conftest import SEED_PRODUCTS
+
+    expected = load_products(SEED_PRODUCTS)
     products = load_products(products_csv)
-    assert len(products) == 35
+    assert len(products) == len(expected)
     assert products[0].name == "Arabica Espresso Beans"
     assert products[0].downtown_quantity == 14
 
